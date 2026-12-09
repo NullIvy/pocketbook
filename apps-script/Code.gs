@@ -1,15 +1,17 @@
 /**
  * Pocketbook · Google Sheets backend (Apps Script)
  *
- * 1. Create a Google Sheet, open Extensions → Apps Script, replace Code.gs with this file.
- * 2. Change API_KEY below to a long random string. Set EMAIL_REMINDERS if you want a morning email.
- * 3. Run `setup` once (Run ▶) and allow access. It creates the tabs, headers and the daily email trigger.
- * 4. Deploy → New deployment → Web app · Execute as: Me · Who has access: Anyone.
- * 5. Copy the /exec URL into config.js (API_URL) with the same API_KEY.
+ * No editing needed:
+ * 1. In your Google Sheet open Extensions → Apps Script, paste this file, press Save.
+ * 2. Back in the Sheet, reload the page. Use the new menu: Pocketbook → Set up.
+ *    It creates the tabs, the morning email and a random API key, then shows the key.
+ * 3. In Apps Script: Deploy → New deployment → Web app · Execute as: Me · Who has access: Anyone.
+ * 4. Open the Pocketbook app, paste the /exec URL and the key in the setup screen
+ *    (or Settings → Connection). Done.
  */
 
 const CONFIG = {
-  API_KEY: 'change-me-to-a-long-random-string',
+  API_KEY: '',                   // leave empty: Pocketbook → Set up makes a random one for you
   SPREADSHEET_ID: '',            // empty = the sheet this script is attached to
   TIMEZONE: 'Asia/Jakarta',
   EMAIL_REMINDERS: true,         // send a morning digest of what is due
@@ -37,8 +39,52 @@ function book_() {
   return CONFIG.SPREADSHEET_ID ? SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
 }
 
+/** The API key: CONFIG.API_KEY if set, otherwise the one Set up stored for you. */
+function key_() {
+  return CONFIG.API_KEY || PropertiesService.getScriptProperties().getProperty('API_KEY') || '';
+}
+function ensureKey_() {
+  const p = PropertiesService.getScriptProperties();
+  if (!CONFIG.API_KEY && !p.getProperty('API_KEY')) p.setProperty('API_KEY', Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8));
+  return key_();
+}
+
+/** Adds the Pocketbook menu to the Sheet. */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Pocketbook')
+    .addItem('Set up (run once)', 'setupFromMenu')
+    .addItem('Show my API key', 'showKey')
+    .addSeparator()
+    .addItem('Make a new API key', 'newKey')
+    .addToUi();
+}
+function setupFromMenu() {
+  setup();
+  showKey('Pocketbook is set up', true);
+}
+function newKey() {
+  const ui = SpreadsheetApp.getUi();
+  if (ui.alert('Make a new API key?', 'Every device connected with the old key will need the new one.', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  PropertiesService.getScriptProperties().deleteProperty('API_KEY');
+  ensureKey_();
+  showKey('New API key made');
+}
+function showKey(title, withSteps) {
+  const key = ensureKey_();
+  const steps = withSteps === true ? '<ol style="padding-left:18px;line-height:1.6"><li>Open <b>Extensions → Apps Script</b>.</li><li><b>Deploy → New deployment</b>, type <b>Web app</b>.</li><li>Execute as <b>Me</b>, who has access <b>Anyone</b>, then <b>Deploy</b> and allow access.</li><li>Copy the <b>Web app URL</b> (ends with /exec).</li><li>Open Pocketbook and paste the URL and this key.</li></ol>' : '';
+  const html = HtmlService.createHtmlOutput(
+    '<div style="font-family:Arial,sans-serif;font-size:14px;color:#141414">' +
+    '<p style="margin:0 0 8px">Your API key:</p>' +
+    '<input id="k" value="' + key + '" readonly style="width:100%;padding:10px;font:14px monospace;border:1px solid #ccc;border-radius:8px" onclick="this.select()">' +
+    '<button onclick="var k=document.getElementById(\'k\');k.select();document.execCommand(\'copy\');this.textContent=\'Copied\'" style="margin-top:10px;padding:8px 16px;border:0;border-radius:999px;background:#141414;color:#fff;cursor:pointer">Copy key</button>' +
+    steps + '<p style="color:#6b6862;font-size:12px">Keep this key private. Anyone with the web app URL and this key can read and change this sheet.</p></div>'
+  ).setWidth(460).setHeight(withSteps === true ? 400 : 230);
+  SpreadsheetApp.getUi().showModalDialog(html, typeof title === 'string' ? title : 'Your Pocketbook API key');
+}
+
 /** Run once from the editor. Safe to run again. */
 function setup() {
+  ensureKey_();
   const ss = book_();
   Object.keys(SHEETS).forEach(function (name) {
     const sh = ss.getSheetByName(name) || ss.insertSheet(name);
@@ -68,7 +114,7 @@ function doGet() {
 function doPost(e) {
   try {
     const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    if (!CONFIG.API_KEY || body.key !== CONFIG.API_KEY) return json_({ ok: false, error: 'Wrong or missing API key' });
+    const k = key_(); if (!k || body.key !== k) return json_({ ok: false, error: 'Wrong or missing API key' });
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
