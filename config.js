@@ -5,7 +5,9 @@
  *             Leave it empty to run on sample data kept in this browser.
  * API_KEY     The same secret you set as API_KEY in apps-script/Code.gs.
  * OWNER_NAME  Used in the greeting.
- * CURRENCY    Shown before every amount, e.g. IDR, USD, SGD.
+ * CURRENCY    Your base currency, e.g. IDR. Reports and totals use it. Accounts
+ *             can hold other currencies (USD, SGD…), converted with the rates
+ *             in Settings, which you can type in or update from the internet.
  * LOCALE      Number format, e.g. 'en-US' (1,250,000) or 'id-ID' (1.250.000).
  *
  * Optional starter lists. Used for demo data and for a brand-new Google Sheet.

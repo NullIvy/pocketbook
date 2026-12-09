@@ -19,9 +19,9 @@ const CONFIG = {
 };
 
 const SHEETS = {
-  Transactions: ['id', 'date', 'type', 'category', 'description', 'account', 'to_account', 'amount', 'status', 'note', 'updated'],
+  Transactions: ['id', 'date', 'type', 'category', 'description', 'account', 'to_account', 'amount', 'currency', 'orig_amount', 'to_orig_amount', 'rate', 'status', 'note', 'updated'],
   Categories:   ['id', 'name', 'type', 'group', 'color', 'budget', 'note', 'order', 'updated'],
-  Accounts:     ['id', 'name', 'type', 'issuer', 'network', 'last4', 'color', 'opening', 'limit', 'statement_day', 'due_day', 'active', 'note', 'order', 'updated'],
+  Accounts:     ['id', 'name', 'type', 'issuer', 'network', 'last4', 'color', 'currency', 'opening', 'limit', 'statement_day', 'due_day', 'active', 'note', 'order', 'updated'],
   Items:        ['id', 'kind', 'name', 'provider', 'category', 'policy_type', 'direction', 'asset_type', 'liquidity',
                  'amount', 'total', 'paid', 'cycle', 'next_due', 'account', 'status', 'note', 'updated'],
   Reminders:    ['id', 'title', 'date', 'repeat', 'status', 'note', 'updated'],
@@ -29,6 +29,7 @@ const SHEETS = {
   Settings:     ['key', 'value']
 };
 const TEXT_COLS = ['id', 'date', 'next_due', 'color', 'last4'];          // kept as plain text so dates never shift
+// amount is always in your base currency; orig_amount, to_orig_amount and rate stay blank for base-currency entries
 const NUM_COLS = ['amount', 'budget', 'total', 'paid', 'order', 'opening', 'limit', 'statement_day', 'due_day'];
 const BOOL_COLS = ['pinned'];
 

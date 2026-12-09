@@ -8,7 +8,7 @@ Track spending and income from every bank, debit card, credit card, e-wallet and
 
 ![Dashboard](screenshots/01-dashboard.png)
 
-> The demo holds sample data for **January 2024 to December 2025**, viewed as of 28 Dec 2025. **2026 is left empty** so you can try adding your own entries. Nothing in the demo is real.
+> The demo holds sample data for **January 2024 to December 2025** (including USD freelance income and a Singapore trip in SGD), viewed as of 28 Dec 2025. **2026 is left empty** so you can try adding your own entries. Nothing in the demo is real.
 
 ---
 
@@ -17,9 +17,11 @@ Track spending and income from every bank, debit card, credit card, e-wallet and
 | Area | What it does |
 |---|---|
 | **Dashboard** | A rotating tip with emoji that sums up your month (saved more, spent less, went minus, goals hit, bills due), a **versus last month** (or last year) table with a verdict, **savings goals** this period against the one before, then left over, income, spending and saved, each with a monthly trend. Cashflow chart, spending by category, needs / wants / savings split, upcoming reminders, net worth, budgets to watch, plain-language insights, recent activity |
+| **Hide amounts** | Tap the eye button (or press **H** on a keyboard) to mask every amount as •••, handy in public or when sharing your screen. Charts, percentages and statuses stay visible. The choice is remembered on that device |
 | **Full year or one month** | Every screen follows the period picker: *Full year 2025*, *Mar 2024*, and so on |
 | **Wallet** | Your real accounts and cards, added and edited in the app: **debit / bank, savings, credit card, e-wallet, cash, paylater**, with bank, network (Visa, Mastercard, JCB, GPN…), last 4 digits, colour and note. Live balance per account. Credit cards and paylater add **limit, used, available, statement day and due day**, the amount to pay this cycle and a **Pay bill** button |
 | **Transfers** | Move money between accounts: top up an e-wallet, pay a card bill from your debit account. Transfers never count as income or spending |
+| **Multi-currency** | Any account can hold its own currency (USD, SGD, EUR, JPY, MYR, AUD, GBP, SAR, KRW, THB, CNY, HKD). Foreign entries keep the original amount and the rate used, and reports convert to your base currency. A **money changer** transfer sends one currency and receives another, showing the effective rate. Rates live in Settings: type them in, or update them from the internet (ECB rates via Frankfurter) |
 | **Tax summary** | Annual income tax estimate for an individual: pick the tax year, PTKP status and which income counts, enter PPh 21 already cut by your employer, pension/JHT and zakat. Shows net income, PKP, tax per Article 17 bracket and whether you likely **pay more or overpaid**, plus your assets and debts ready for the SPT |
 | **Activity** | Every entry with date, category, account, **status** (Cleared, Pending, Planned) and **note**. Search and filter by type, status, category and account |
 | **Pop-up input** | One tap on **+** for money in or out. Every list item opens in the same kind of pop-up to edit or delete, with undo |
@@ -37,6 +39,8 @@ Track spending and income from every bank, debit card, credit card, e-wallet and
 | ![Add entry](screenshots/08-add-entry.png) | ![Commitment detail](screenshots/09-commitment-detail.png) |
 | ![Versus last month and goals](screenshots/15-compare-and-goals.png) | ![Wallet](screenshots/16-wallet.png) |
 | ![Pay a card bill](screenshots/17-pay-card-bill.png) | ![Tax summary](screenshots/18-tax-summary.png) |
+| ![Money changer](screenshots/20-money-changer.png) | ![Exchange rates](screenshots/21-exchange-rates.png) |
+| ![Amounts hidden](screenshots/22-hide-amounts.png) | |
 
 ### iPhone and iPad
 
@@ -105,7 +109,7 @@ Open your Pages link in **Safari → Share → Add to Home Screen**.
 | | `TIMEZONE` | For dates and the email time. Default `Asia/Jakarta` |
 | | `EMAIL_REMINDERS`, `EMAIL_TO`, `EMAIL_HOUR`, `REMIND_DAYS_AHEAD` | Morning email on or off, recipient, hour, and how far ahead to look |
 | `config.js` | `API_URL`, `API_KEY` | Connect the website to your sheet. Empty URL = demo mode |
-| | `OWNER_NAME`, `CURRENCY`, `LOCALE` | Greeting and money format |
+| | `OWNER_NAME`, `CURRENCY`, `LOCALE` | Greeting, **base currency** and number format |
 | | `CATEGORIES`, `ACCOUNTS` | Optional starter lists for a brand-new sheet. Accounts can include type, bank, network, limit and billing days |
 
 ### Customising categories
@@ -117,6 +121,10 @@ Most people never touch code for this: open **Plan** in the app and add, rename,
 ### Customising accounts and cards
 
 Open **Wallet → Add account or card**. Pick the type, then fill in what applies: bank, network, last 4 digits, colour, starting balance, and for credit cards and paylater the limit, statement day and due day. Renaming an account updates every past entry. Accounts with history can be hidden instead of deleted.
+
+### Foreign currency, honestly
+
+Each entry stores the rate you used, so past totals never move when rates change. Balances held in another currency are shown at today's rate in totals and net worth. Online rates come from the European Central Bank through Frankfurter and do not cover every currency (SAR, for example), so keep those up to date by hand. Type foreign amounts with a dot for decimals, like `12.99`.
 
 ## Tax summary, honestly
 
