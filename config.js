@@ -11,7 +11,9 @@
  * Optional starter lists. Used for demo data and for a brand-new Google Sheet.
  * After that, edit categories and accounts inside the app (Plan screen).
  *   CATEGORIES: [ [name, 'income' | 'expense', 'Income' | 'Needs' | 'Wants' | 'Savings', '#hexcolour', 'note'], ... ]
- *   ACCOUNTS:   ['BCA', 'GoPay', 'Cash', ...]
+ *   ACCOUNTS:   [ { name:'BCA Debit', type:'Debit / bank', issuer:'BCA', network:'GPN', last4:'4417', color:'#3e6fe6' },
+ *                 { name:'BCA Visa', type:'Credit card', issuer:'BCA', network:'Visa', limit:15000000, statement_day:18, due_day:3 } ]
+ *               Types: 'Debit / bank', 'Savings', 'Credit card', 'E-wallet', 'Cash', 'Paylater'
  *
  * Note: this file is public on GitHub Pages, so the key is a light lock, not a
  * password. Use a long random key and read "Privacy" in the README.
@@ -28,5 +30,5 @@ window.APP_CONFIG = {
   EMPTY_YEAR: 2026
 
   // CATEGORIES: [ ['Salary','income','Income','#3da66a','Paid on the 25th'], ['Food','expense','Needs','#eb6e37',''] ],
-  // ACCOUNTS: ['BCA', 'GoPay', 'Cash']
+  // ACCOUNTS: [ { name:'BCA Debit', type:'Debit / bank', issuer:'BCA' }, { name:'BCA Visa', type:'Credit card', issuer:'BCA', limit:15000000, statement_day:18, due_day:3 } ]
 };

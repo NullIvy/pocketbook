@@ -19,16 +19,17 @@ const CONFIG = {
 };
 
 const SHEETS = {
-  Transactions: ['id', 'date', 'type', 'category', 'description', 'account', 'amount', 'status', 'note', 'updated'],
+  Transactions: ['id', 'date', 'type', 'category', 'description', 'account', 'to_account', 'amount', 'status', 'note', 'updated'],
   Categories:   ['id', 'name', 'type', 'group', 'color', 'budget', 'note', 'order', 'updated'],
-  Accounts:     ['name'],
+  Accounts:     ['id', 'name', 'type', 'issuer', 'network', 'last4', 'color', 'opening', 'limit', 'statement_day', 'due_day', 'active', 'note', 'order', 'updated'],
   Items:        ['id', 'kind', 'name', 'provider', 'category', 'policy_type', 'direction', 'asset_type', 'liquidity',
                  'amount', 'total', 'paid', 'cycle', 'next_due', 'account', 'status', 'note', 'updated'],
   Reminders:    ['id', 'title', 'date', 'repeat', 'status', 'note', 'updated'],
-  Notes:        ['id', 'title', 'body', 'tag', 'pinned', 'date', 'updated']
+  Notes:        ['id', 'title', 'body', 'tag', 'pinned', 'date', 'updated'],
+  Settings:     ['key', 'value']
 };
-const TEXT_COLS = ['id', 'date', 'next_due', 'color'];          // kept as plain text so dates never shift
-const NUM_COLS = ['amount', 'budget', 'total', 'paid', 'order'];
+const TEXT_COLS = ['id', 'date', 'next_due', 'color', 'last4'];          // kept as plain text so dates never shift
+const NUM_COLS = ['amount', 'budget', 'total', 'paid', 'order', 'opening', 'limit', 'statement_day', 'due_day'];
 const BOOL_COLS = ['pinned'];
 
 function book_() {
@@ -74,7 +75,8 @@ function doPost(e) {
         case 'list':           return json_(Object.assign({ ok: true }, listAll_()));
         case 'upsert':         upsert_(body.sheet, body.record); return json_({ ok: true });
         case 'delete':         remove_(body.sheet, body.id); return json_({ ok: true });
-        case 'accounts':       saveAccounts_(body.accounts || []); return json_({ ok: true });
+        case 'settings':       saveSettings_(body.settings || {}); return json_({ ok: true });
+        case 'renameAccount':  return json_({ ok: true, updated: renameAccount_(body.from, body.to) });
         case 'renameCategory': return json_({ ok: true, updated: renameCategory_(body.from, body.to) });
         default:               return json_({ ok: false, error: 'Unknown action' });
       }
@@ -88,7 +90,8 @@ function listAll_() {
   return {
     transactions: rows_('Transactions'),
     categories: rows_('Categories'),
-    accounts: rows_('Accounts').map(function (r) { return r.name; }).filter(String),
+    accounts: rows_('Accounts'),
+    settings: readSettings_(),
     items: rows_('Items'),
     reminders: rows_('Reminders'),
     notes: rows_('Notes')
@@ -143,10 +146,35 @@ function findRow_(sh, id) {
   return 0;
 }
 
-function saveAccounts_(list) {
-  const sh = sheet_('Accounts');
-  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 1).clearContent();
-  if (list.length) sh.getRange(2, 1, list.length, 1).setValues(list.map(function (a) { return [a]; }));
+function readSettings_() {
+  const sh = sheet_('Settings'), n = sh.getLastRow() - 1, out = {};
+  if (n < 1) return out;
+  sh.getRange(2, 1, n, 2).getValues().forEach(function (r) {
+    if (!r[0]) return;
+    try { out[r[0]] = JSON.parse(r[1]); } catch (e) { out[r[0]] = r[1]; }
+  });
+  return out;
+}
+
+function saveSettings_(obj) {
+  const sh = sheet_('Settings');
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 2).clearContent();
+  const rows = Object.keys(obj).map(function (k) { return [k, JSON.stringify(obj[k])]; });
+  if (rows.length) sh.getRange(2, 1, rows.length, 2).setValues(rows);
+}
+
+/** Renaming an account also renames it on every transaction (from and to) and item. */
+function renameAccount_(from, to) {
+  if (!from || !to) throw new Error('Need both names');
+  let count = 0;
+  [['Transactions', 'account'], ['Transactions', 'to_account'], ['Items', 'account']].forEach(function (p) {
+    const sh = sheet_(p[0]), col = SHEETS[p[0]].indexOf(p[1]) + 1, n = sh.getLastRow() - 1;
+    if (n < 1) return;
+    const rg = sh.getRange(2, col, n, 1), v = rg.getValues();
+    v.forEach(function (r) { if (r[0] === from) { r[0] = to; count++; } });
+    rg.setValues(v);
+  });
+  return count;
 }
 
 /** Renaming a category also renames it on every past transaction and item. */
@@ -171,6 +199,13 @@ function sendDailyDigest() {
   const due = [];
   rows_('Reminders').forEach(function (r) {
     if (r.status !== 'Done' && r.date && r.date <= limit) due.push([r.date, r.title, r.note]);
+  });
+  rows_('Accounts').forEach(function (a) {
+    if ((a.type === 'Credit card' || a.type === 'Paylater') && a.active !== 'No' && a.due_day) {
+      const d = new Date(), next = new Date(d.getFullYear(), d.getMonth() + (d.getDate() > a.due_day ? 1 : 0), a.due_day);
+      const dueDate = Utilities.formatDate(next, tz, 'yyyy-MM-dd');
+      if (dueDate <= limit) due.push([dueDate, a.name + ' card bill', 'Check the app for the statement amount']);
+    }
   });
   rows_('Items').forEach(function (i) {
     if (i.kind !== 'asset' && closed.indexOf(i.status) < 0 && i.next_due && i.next_due <= limit) {
