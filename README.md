@@ -11,6 +11,11 @@ Cards, e-wallets, foreign currency, bills, goals and even your tax estimate, in 
 [![Try the live demo](https://img.shields.io/badge/▶_Try_the_live_demo-3e6fe6?style=for-the-badge)](https://nullivy.github.io/pocketbook/)
 [![Get your own on LinkedIn](https://img.shields.io/badge/Get_your_own_·_Message_me-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mrizqifirmansyah/)
 
+[![Release](https://img.shields.io/github/v/release/NullIvy/pocketbook?style=flat-square&color=cf8bd8)](https://github.com/NullIvy/pocketbook/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3da66a?style=flat-square)](LICENSE)
+[![No build step](https://img.shields.io/badge/build-none_·_plain_HTML-e3e24b?style=flat-square)](CONTRIBUTING.md)
+[![Data in your Google Sheet](https://img.shields.io/badge/data-your_Google_Sheet-eb6e37?style=flat-square)](SECURITY.md)
+
 <br>
 
 ![Pocketbook on a laptop and an iPhone](docs/hero.png)
@@ -21,9 +26,9 @@ Cards, e-wallets, foreign currency, bills, goals and even your tax estimate, in 
 
 ## Sound familiar?
 
-> 💸 *"Payday was last week. Where did it all go?"*
-> 💳 *"Which card is due this week, and how much is left on it?"*
-> 🧾 *"Tax season again, and I have no idea what to put in my SPT."*
+> *"Payday was last week. Where did it all go?"*
+> *"Which card is due this week, and how much is left on it?"*
+> *"Tax season again, and I have no idea what to put in my SPT."*
 
 Most people track money in a notes app, a messy spreadsheet, or not at all. **Pocketbook turns that into a two-tap habit** and does the maths for you.
 
@@ -33,56 +38,80 @@ Most people track money in a notes app, a messy spreadsheet, or not at all. **Po
 <tr>
 <td width="33%" valign="top">
 
-### 📊 A dashboard that talks
-Left over, income, spending and savings at a glance, how you did **versus last month**, goals you hit, and friendly tips with emoji.
+### A dashboard that talks
+Left over, income, spending and savings at a glance, how you did **versus last month**, goals you hit and a rotating tip.
 
 </td>
 <td width="33%" valign="top">
 
-### 💳 Every card, every wallet
-Your real banks, credit cards, e-wallets, cash and paylater. Live balances, **credit limit left**, statement and due dates, one-tap *Pay bill*.
+### Every card, every wallet
+Banks, credit cards, e-wallets, cash and paylater. Live balances, **credit limit left**, billing cycle timeline and one-tap *Pay bill*.
 
 </td>
 <td width="33%" valign="top">
 
-### 🌏 Money in any currency
-USD from overseas clients, SGD from a trip. A built-in **money changer** shows the real rate you got.
+### Bills and split bill
+Bills, insurance, instalments, subscriptions and debts in one place. **Split a bill** by item with service and PB1, then copy it to WhatsApp.
 
 </td>
 </tr>
 <tr>
-<td valign="top">
+<td width="33%" valign="top">
 
-### 🔔 Never miss a due date
-Bills, insurance premiums, instalments, subscriptions and debts in one list, with reminders, a Google Calendar button and a **morning email**.
-
-</td>
-<td valign="top">
-
-### 🧮 Tax, made less scary
-An annual **PPh estimate** (PTKP and tax brackets built in) that tells you if you likely owe more or overpaid, plus your assets and debts ready for the SPT. **Export to PDF or Excel** in one tap.
+### Never miss a due date
+A week calendar with what is due each day, overdue items up top, a Google Calendar button and a **morning email**.
 
 </td>
-<td valign="top">
+<td width="33%" valign="top">
 
-### 🙈 Private by design
-Your data lives in **your own Google Sheet**, not someone else's server. One tap hides every number when you are in public.
+### Net worth and investments
+Gold, funds, **stocks and crypto** with what you paid against what they are worth now.
+
+</td>
+<td width="33%" valign="top">
+
+### Tax, made less scary
+An annual **PPh estimate** for SPT 1770 S, kurang or lebih bayar at a glance. **Export to PDF or Excel** in Bahasa Indonesia.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+### Money in any currency
+USD from overseas clients, SGD from a trip. A built-in **money changer** keeps the real rate you got.
+
+</td>
+<td width="33%" valign="top">
+
+### Light, dark or auto
+Auto turns dark at 18:00 WIB. One tap **hides every number** when you are in public.
+
+</td>
+<td width="33%" valign="top">
+
+### Yours, and simple to start
+A 4-step setup, then your data lives in **your own Google Sheet** or on your device. Backup, restore and CSV import built in.
 
 </td>
 </tr>
 </table>
 
-**Also inside:** your own categories and budgets · needs, wants and savings split · net worth · notes · full year or month view · works on laptop, iPad and iPhone (add it to your home screen like an app).
+**Also inside:** your own categories and budgets · needs, wants and savings split · notes · month or full-year view · works on laptop, iPad and iPhone (add it to your home screen like an app).
 
 ## A closer look
 
 <table>
 <tr>
 <td width="50%"><img src="screenshots/wallet.png" alt="Wallet with cards and limits"><br><sub><b>Wallet</b> · balances, limits and card bills</sub></td>
-<td width="50%"><img src="screenshots/money-changer.png" alt="Money changer"><br><sub><b>Money changer</b> · IDR to SGD with the real rate</sub></td>
+<td width="50%"><img src="screenshots/money-changer.png" alt="Money changer"><br><sub><b>Money changer</b> · IDR to USD with the real rate</sub></td>
 </tr>
 <tr>
 <td><img src="screenshots/tax.png" alt="Tax summary"><br><sub><b>Tax summary</b> · kurang or lebih bayar, at a glance</sub></td>
+<td><img src="screenshots/split-bill.png" alt="Split bill"><br><sub><b>Split bill</b> · by item, ready for WhatsApp</sub></td>
+</tr>
+<tr>
+<td><img src="screenshots/dark-dashboard.png" alt="Dark mode"><br><sub><b>Dark mode</b> · or auto by the clock</sub></td>
 <td><img src="screenshots/hide-amounts.png" alt="Hidden amounts"><br><sub><b>Hide amounts</b> · safe to open anywhere</sub></td>
 </tr>
 </table>
@@ -103,12 +132,26 @@ Your data lives in **your own Google Sheet**, not someone else's server. One tap
 | | |
 |---|---|
 | ![Dashboard](screenshots/dashboard.png) | ![Activity](screenshots/activity.png) |
-| ![Plan](screenshots/plan.png) | ![Commitments](screenshots/commitments.png) |
+| ![Plan](screenshots/plan.png) | ![Bills](screenshots/commitments.png) |
 | ![Net worth](screenshots/net-worth.png) | ![Reminders](screenshots/reminders.png) |
 | ![Notes](screenshots/notes.png) | ![Exchange rates](screenshots/exchange-rates.png) |
-| ![Pay a card bill](screenshots/pay-card-bill.png) | ![iPad](screenshots/ipad-dashboard.png) |
+| ![Pay a card bill](screenshots/pay-card-bill.png) | ![Settings](screenshots/settings.png) |
+| ![Add entry](screenshots/add-entry.png) | ![iPad](screenshots/ipad-dashboard.png) |
 
 </details>
+
+---
+
+## Project docs
+
+| | |
+|---|---|
+| [DEPLOY.md](DEPLOY.md) | Set it up on your own Google Sheet and GitHub Pages |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in every version |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Run it locally and send a pull request |
+| [SECURITY.md](SECURITY.md) | Where your data lives and how to report a problem |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | How we treat each other here |
+| [LICENSE](LICENSE) | MIT |
 
 ---
 
@@ -126,4 +169,4 @@ I set it up for you, shaped around **your** cards, categories, currencies and go
 
 ---
 
-<sub>The live demo uses made-up sample data for 2024 and 2025, with 2026 left empty to try. Built with plain HTML, CSS and JavaScript, Google Sheets and Apps Script, no subscriptions. Prefer to set it up yourself? See [DEPLOY.md](DEPLOY.md). What changed: [CHANGELOG.md](CHANGELOG.md). Tax figures are estimates, not tax advice.<br>© 2026 NullIvy · Personal and portfolio project. Please ask before using it commercially.</sub>
+<sub>The live demo uses made-up sample data for 2024 and 2025, with 2026 left empty to try. Built with plain HTML, CSS and JavaScript, Google Sheets and Apps Script, no subscriptions. Prefer to set it up yourself? See [DEPLOY.md](DEPLOY.md). What changed: [CHANGELOG.md](CHANGELOG.md). Tax figures are estimates, not tax advice.<br>© 2026 Muhammad Rizki Firmansyah Bahtiar (NullIvy) · Released under the [MIT License](LICENSE).</sub>
