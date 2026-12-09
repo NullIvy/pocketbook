@@ -62,7 +62,7 @@ button{cursor:pointer}
 .rail a[aria-current=page]{background:var(--btn);color:var(--onbtn)}
 .rail .sp{flex:1}
 .badge{position:absolute;top:5px;right:12px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--orange);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
-.main{padding:20px clamp(16px,3vw,36px) 40px;max-width:1400px;width:100%}
+.main{padding:20px clamp(16px,3vw,36px) 40px;max-width:1480px;width:100%;margin-inline:auto}
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
 .top h1{font-size:clamp(24px,3vw,34px);line-height:1.1;margin-right:auto}
 .top h1 small{display:block;font-size:13px;font-weight:500;color:var(--mut);letter-spacing:0;margin-bottom:2px}
@@ -84,6 +84,7 @@ body.hidden-amounts .tile b,body.hidden-amounts .plastic .bt b{letter-spacing:.0
  .rail{display:none}
  .main{padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(110px + var(--safe-b))}
  .top .addbtn.top-add{display:none}
+@media(max-width:760px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center}.top h1{margin:0}.top #period{grid-column:1/-1;grid-row:2;width:100%}.top #period[hidden]{display:none}}
  .gear{display:grid;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);place-items:center}
  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + var(--safe-b));z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;padding:6px;box-shadow:0 10px 30px rgba(20,20,20,.12)}
  .tabbar a,.tabbar button{min-height:52px;border:0;background:none;display:grid;place-items:center;align-content:center;gap:2px;font-size:10.5px;font-weight:700;color:var(--mut);text-decoration:none;border-radius:20px;position:relative}
@@ -861,7 +862,7 @@ async function api(body){const res=await fetch(C.API_URL,{method:'POST',headers:
 async function load(){
  if(LIVE){try{const j=await api({action:'list'});D={transactions:j.transactions||[],categories:j.categories||[],accounts:j.accounts||[],items:j.items||[],reminders:j.reminders||[],notes:j.notes||[],settings:j.settings||{tax:{}}};D.settings.tax=D.settings.tax||{};
    if(!D.categories.length){D.categories=seed().categories;for(const c of D.categories)api({action:'upsert',sheet:'Categories',record:c}).catch(()=>{})}
-   if(!D.accounts.length){D.accounts=DEFAULT_ACCOUNTS.map((a,i)=>({id:'a'+uid(),order:i,limit:0,statement_day:0,due_day:0,active:'Yes',...a,opening:0}));for(const a of D.accounts)api({action:'upsert',sheet:'Accounts',record:a}).catch(()=>{})}
+   if(!D.accounts.length){D.accounts=((window.APP_CONFIG&&window.APP_CONFIG.ACCOUNTS)||[{name:'Cash',type:'Cash',issuer:'',network:'',last4:'',color:'#c9c4b6'}]).map((a,i)=>({id:'a'+uid(),order:i,limit:0,statement_day:0,due_day:0,active:'Yes',...a,opening:0}));for(const a of D.accounts)api({action:'upsert',sheet:'Accounts',record:a}).catch(()=>{})}
    D.accounts.forEach(a=>{for(const k of ['opening','limit','statement_day','due_day','order'])a[k]=Number(a[k])||0});
    D.categories.forEach(c=>c.budget=Number(c.budget)||0);return}catch(e){toast('Could not reach your Google Sheet: '+e.message+'. Showing sample data.')}}
  try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.transactions&&v.categories&&v.accounts&&typeof v.accounts[0]==='object')return void(D=v)}catch(e){}
