@@ -1,0 +1,32 @@
+/*
+ * Pocketbook settings. The only file you need to edit on the website side.
+ *
+ * API_URL     Web app URL from your Apps Script deployment (ends with /exec).
+ *             Leave it empty to run on sample data kept in this browser.
+ * API_KEY     The same secret you set as API_KEY in apps-script/Code.gs.
+ * OWNER_NAME  Used in the greeting.
+ * CURRENCY    Shown before every amount, e.g. IDR, USD, SGD.
+ * LOCALE      Number format, e.g. 'en-US' (1,250,000) or 'id-ID' (1.250.000).
+ *
+ * Optional starter lists. Used for demo data and for a brand-new Google Sheet.
+ * After that, edit categories and accounts inside the app (Plan screen).
+ *   CATEGORIES: [ [name, 'income' | 'expense', 'Income' | 'Needs' | 'Wants' | 'Savings', '#hexcolour', 'note'], ... ]
+ *   ACCOUNTS:   ['BCA', 'GoPay', 'Cash', ...]
+ *
+ * Note: this file is public on GitHub Pages, so the key is a light lock, not a
+ * password. Use a long random key and read "Privacy" in the README.
+ */
+window.APP_CONFIG = {
+  API_URL: '',
+  API_KEY: '',
+  OWNER_NAME: 'Rifi',
+  CURRENCY: 'IDR',
+  LOCALE: 'en-US',
+
+  // Demo only: sample data covers Jan 2024 to Dec 2025, viewed as of this date.
+  DEMO_AS_OF: '2025-12-28',
+  EMPTY_YEAR: 2026
+
+  // CATEGORIES: [ ['Salary','income','Income','#3da66a','Paid on the 25th'], ['Food','expense','Needs','#eb6e37',''] ],
+  // ACCOUNTS: ['BCA', 'GoPay', 'Cash']
+};
