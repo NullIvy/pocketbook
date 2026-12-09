@@ -163,8 +163,6 @@ I set it up for you, shaped around **your** cards, categories, currencies and go
 
 [![Message me on LinkedIn](https://img.shields.io/badge/Message_me_on_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mrizqifirmansyah/)
 
-**Muhammad Rizki Firmansyah Bahtiar** · UI/UX, web apps and data reporting
-
 </div>
 
 ---
