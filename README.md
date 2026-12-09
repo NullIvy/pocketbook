@@ -60,7 +60,7 @@ Bills, insurance premiums, instalments, subscriptions and debts in one list, wit
 <td valign="top">
 
 ### 🧮 Tax, made less scary
-An annual **PPh estimate** (PTKP and tax brackets built in) that tells you if you likely owe more or overpaid, plus your assets and debts ready for the SPT.
+An annual **PPh estimate** (PTKP and tax brackets built in) that tells you if you likely owe more or overpaid, plus your assets and debts ready for the SPT. **Export to PDF or Excel** in one tap.
 
 </td>
 <td valign="top">

@@ -8,6 +8,10 @@
  * CURRENCY    Your base currency, e.g. IDR. Reports and totals use it. Accounts
  *             can hold other currencies (USD, SGD…), converted with the rates
  *             in Settings, which you can type in or update from the internet.
+ * SETUP_WIZARD true shows a 4-step setup the first time someone opens the app
+ *             (name, where data lives, first account, category template).
+ *             Keep it false for a public demo. Everything here can also be
+ *             changed later inside the app, in Settings.
  * LOCALE      Number format, e.g. 'en-US' (1,250,000) or 'id-ID' (1.250.000).
  *
  * Optional starter lists. Used for demo data and for a brand-new Google Sheet.
@@ -26,6 +30,7 @@ window.APP_CONFIG = {
   OWNER_NAME: 'Rifi',
   CURRENCY: 'IDR',
   LOCALE: 'en-US',
+  SETUP_WIZARD: false,
 
   // Demo only: sample data covers Jan 2024 to Dec 2025, viewed as of this date.
   DEMO_AS_OF: '2025-12-28',

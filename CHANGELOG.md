@@ -1,5 +1,24 @@
 # Changelog
 
+## v3.6.0 · 10 Dec 2026
+- **Setup wizard** for real users (set `SETUP_WIZARD: true` in `config.js`): name and money format, where data lives (Google Sheet, this device, or sample data), first account, and a category template for employees, freelancers or students.
+- **New Settings**: profile, appearance, a Connection card where the Apps Script URL and key are pasted and tested inside the app (no need to edit `config.js`), backup and restore, CSV import, start fresh.
+- **This device mode**: start empty without Google Sheets, with real dates.
+- All emoji replaced with matching line icons for a cleaner look on every device.
+
+## v3.5.0 · 10 Dec 2026
+- **Light, dark and auto mode**: the theme button sits just above Settings (in More on iPhone). Auto is light by day and dark from 18:00 to 06:00 WIB. **D** cycles the modes.
+
+## v3.4.0 · 10 Dec 2026
+- **Bills** (was Bills & more): an All tab, cards grouped by Overdue, Next 7 days and Later, plus a **Split bill** calculator (by item or evenly, service and PB1 tax, discount) with copy to WhatsApp, Instagram or any chat, and one tap to track shares as debts.
+- **Net worth**: crypto and stock holdings in the demo, a “Bought for” field, gain per asset and an Investments panel.
+- **Reminders**: week calendar strip, a day agenda and compact Overdue, Next 7 days and Later lists, so there is far less scrolling.
+- **Tax**: new layout with a big result card, a step-by-step calculation chart, tax brackets, and daftar harta and utang side by side.
+
+## v3.3.0 · 10 Dec 2026
+- New Wallet: total money at a glance, accounts grouped by type, and a detail panel per account with a realistic card, 6-month balance trend, billing cycle timeline for credit cards and recent entries.
+- Tax export: download the yearly summary as **PDF** or **Excel**, in Indonesian, laid out to help fill SPT Tahunan 1770 S (PPh calculation, monthly income, daftar harta and daftar utang as of 31 December).
+
 ## v3.2.0 · 9 Dec 2026
 - Hide and show every amount with the eye button or the **H** key. Remembered per device.
 - Cleaner README with a hero image, consistent screenshots and a changelog.
