@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for wanting to make Pocketbook better. It is a single-page app with no build step, so getting started takes a minute.
+Pocketbook is a demo and portfolio project, and the code is **not open source** (see [LICENSE](LICENSE)). Bug reports and ideas are very welcome as issues. Pull requests are accepted by invitation only, so open an issue first and wait for a reply before writing code. By sending a pull request you agree that your change can be used in Pocketbook under its license.
 
 ## Project layout
 
@@ -22,7 +22,7 @@ python3 -m http.server 8080
 
 Open http://localhost:8080. With `API_URL` empty in `config.js`, the app runs on sample data stored in your browser.
 
-## Before you open a pull request
+## If you were invited to send a pull request
 
 1. **Branch from the latest `main`**, and rebase again if `main` moves.
 2. **Keep it one file.** Styles and script stay inside `index.html`. No frameworks, no build tools, no new runtime dependencies.

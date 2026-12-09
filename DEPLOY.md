@@ -1,5 +1,7 @@
 # Deploy your own Pocketbook
 
+> **Note:** this guide documents how Pocketbook is deployed. The code is all rights reserved (see [LICENSE](LICENSE)). To get your own copy set up, [message the author](https://www.linkedin.com/in/mrizqifirmansyah/).
+
 About ten minutes, no build step. Rather have it done for you? [Message me on LinkedIn](https://www.linkedin.com/in/mrizqifirmansyah/).
 
 ## 1. Google Sheet and Apps Script

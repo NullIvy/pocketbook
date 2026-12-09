@@ -12,7 +12,7 @@ Cards, e-wallets, foreign currency, bills, goals and even your tax estimate, in 
 [![Get your own on LinkedIn](https://img.shields.io/badge/Get_your_own_·_Message_me-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mrizqifirmansyah/)
 
 [![Release](https://img.shields.io/github/v/release/NullIvy/pocketbook?style=flat-square&color=cf8bd8)](https://github.com/NullIvy/pocketbook/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-3da66a?style=flat-square)](LICENSE)
+[![License: All rights reserved](https://img.shields.io/badge/license-all_rights_reserved-3da66a?style=flat-square)](LICENSE)
 [![No build step](https://img.shields.io/badge/build-none_·_plain_HTML-e3e24b?style=flat-square)](CONTRIBUTING.md)
 [![Data in your Google Sheet](https://img.shields.io/badge/data-your_Google_Sheet-eb6e37?style=flat-square)](SECURITY.md)
 
@@ -146,12 +146,12 @@ A 4-step setup, then your data lives in **your own Google Sheet** or on your dev
 
 | | |
 |---|---|
-| [DEPLOY.md](DEPLOY.md) | Set it up on your own Google Sheet and GitHub Pages |
+| [DEPLOY.md](DEPLOY.md) | How a deployment works, for reference |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in every version |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Run it locally and send a pull request |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Run it locally, report bugs, suggest ideas |
 | [SECURITY.md](SECURITY.md) | Where your data lives and how to report a problem |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | How we treat each other here |
-| [LICENSE](LICENSE) | MIT |
+| [LICENSE](LICENSE) | All rights reserved. Demo and portfolio only |
 
 ---
 
@@ -169,4 +169,4 @@ I set it up for you, shaped around **your** cards, categories, currencies and go
 
 ---
 
-<sub>The live demo uses made-up sample data for 2024 and 2025, with 2026 left empty to try. Built with plain HTML, CSS and JavaScript, Google Sheets and Apps Script, no subscriptions. Prefer to set it up yourself? See [DEPLOY.md](DEPLOY.md). What changed: [CHANGELOG.md](CHANGELOG.md). Tax figures are estimates, not tax advice.<br>© 2026 Muhammad Rizki Firmansyah Bahtiar (NullIvy) · Released under the [MIT License](LICENSE).</sub>
+<sub>The live demo uses made-up sample data for 2024 and 2025, with 2026 left empty to try. Built with plain HTML, CSS and JavaScript, Google Sheets and Apps Script, no subscriptions. What changed: [CHANGELOG.md](CHANGELOG.md). Tax figures are estimates, not tax advice.<br>© 2026 Muhammad Rizki Firmansyah Bahtiar (NullIvy) · All rights reserved, see [LICENSE](LICENSE). Want your own? [Message me](https://www.linkedin.com/in/mrizqifirmansyah/).</sub>
