@@ -669,10 +669,13 @@ dialog::backdrop{background:rgba(20,20,20,.35);backdrop-filter:blur(3px)}
 <script>
 {
 /* ================= settings ================= */
-const _OV=(()=>{try{return JSON.parse(localStorage.getItem('pocketbook-config'))||{}}catch(e){return{}}})();
+const LS=(()=>{const NS='pb:'+location.pathname.replace(/index\.html$/,'').replace(/[^a-z0-9]/gi,'')+':',K=['pocketbook-config','pocketbook-local','pocketbook-setup','pocketbook-demo-v4','pocketbook-hide','pocketbook-hide-start','pocketbook-split'];
+ try{if(window.APP_CONFIG&&window.APP_CONFIG.SETUP_WIZARD&&!localStorage.getItem(NS+'migrated')){K.forEach(k=>{const v=localStorage.getItem(k);if(v!=null&&localStorage.getItem(NS+k)==null)localStorage.setItem(NS+k,v)});localStorage.setItem(NS+'migrated','1')}}catch(e){}
+ return{getItem:k=>{try{return localStorage.getItem(NS+k)}catch(e){return null}},setItem:(k,v)=>{try{localStorage.setItem(NS+k,v)}catch(e){}},removeItem:k=>{try{localStorage.removeItem(NS+k)}catch(e){}}}})();
+const _OV=(()=>{try{return JSON.parse(LS.getItem('pocketbook-config'))||{}}catch(e){return{}}})();
 const C=Object.assign({API_URL:'',API_KEY:'',OWNER_NAME:'there',CURRENCY:'IDR',LOCALE:'en-US',DEMO_AS_OF:'2025-12-28',EMPTY_YEAR:2026},window.APP_CONFIG||{},_OV);
 const LIVE=!!C.API_URL;
-const LOCALMODE=!LIVE&&(()=>{try{return localStorage.getItem('pocketbook-local')==='1'}catch(e){return false}})();
+const LOCALMODE=!LIVE&&(()=>{try{return LS.getItem('pocketbook-local')==='1'}catch(e){return false}})();
 const DEFAULT_CATEGORIES=(window.APP_CONFIG&&window.APP_CONFIG.CATEGORIES)||[
  ['Salary','income','Income','#3da66a','Main job, paid on the 25th'],['Side income','income','Income','#7cc59a','Freelance web and spreadsheet jobs'],['Bonus & THR','income','Income','#b5e0c4','THR before Eid, year-end bonus'],['Reimbursement','income','Income','#d5efe0',''],
  ['Rent & boarding','expense','Needs','#cf8bd8','Kos, paid on the 1st'],['Food','expense','Needs','#eb6e37','Meals and groceries'],['Transport','expense','Needs','#3e6fe6','Fuel, ride-hailing, train'],['Utilities','expense','Needs','#8fb6ff','Electricity and water'],['Internet & phone','expense','Needs','#5a86ec','Home wifi and phone plan'],['Health','expense','Needs','#9ad3ab',''],['Insurance','expense','Needs','#2f7f53','Premiums, see Commitments'],['Instalments','expense','Needs','#141414','Laptop, phone, motorbike'],['Family','expense','Needs','#e2bce8','Monthly transfer to parents'],
@@ -726,7 +729,7 @@ const CYCLES={Monthly:1,Quarterly:3,'Every 6 months':6,Yearly:12,Once:0};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
-let HIDE=false;try{HIDE=localStorage.getItem('pocketbook-hide')==='1'||localStorage.getItem('pocketbook-hide-start')==='1'}catch(e){}
+let HIDE=false;try{HIDE=LS.getItem('pocketbook-hide')==='1'||LS.getItem('pocketbook-hide-start')==='1'}catch(e){}
 const fmt=n=>HIDE?C.CURRENCY+' ••••••':C.CURRENCY+' '+Math.round(n||0).toLocaleString(C.LOCALE);
 const short=n=>{if(HIDE)return '•••';n=Number(n)||0;const a=Math.abs(n),s=n<0?'-':'';return s+(a>=1e9?(a/1e9).toFixed(2)+'B':a>=1e6?(a/1e6).toFixed(1)+'M':a>=1e3?Math.round(a/1e3)+'K':Math.round(a))};
 const ym=d=>String(d).slice(0,7),lbl=k=>MN[+k.slice(5,7)-1]+' '+k.slice(0,4),isY=k=>k.length===4;
@@ -865,10 +868,10 @@ async function load(){
    if(!D.accounts.length){D.accounts=((window.APP_CONFIG&&window.APP_CONFIG.ACCOUNTS)||[{name:'Cash',type:'Cash',issuer:'',network:'',last4:'',color:'#c9c4b6'}]).map((a,i)=>({id:'a'+uid(),order:i,limit:0,statement_day:0,due_day:0,active:'Yes',...a,opening:0}));for(const a of D.accounts)api({action:'upsert',sheet:'Accounts',record:a}).catch(()=>{})}
    D.accounts.forEach(a=>{for(const k of ['opening','limit','statement_day','due_day','order'])a[k]=Number(a[k])||0});
    D.categories.forEach(c=>c.budget=Number(c.budget)||0);return}catch(e){toast('Could not reach your Google Sheet: '+e.message+'. Showing sample data.')}}
- try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.transactions&&v.categories&&v.accounts&&typeof v.accounts[0]==='object')return void(D=v)}catch(e){}
+ try{const v=JSON.parse(LS.getItem(KEY));if(v&&v.transactions&&v.categories&&v.accounts&&typeof v.accounts[0]==='object')return void(D=v)}catch(e){}
  D=seed();saveLocal()}
 async function saveSettings(){saveLocal();if(LIVE)try{await api({action:'settings',settings:D.settings})}catch(e){toast('Settings saved here only: '+e.message)}}
-const saveLocal=()=>{if(LIVE)return;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const saveLocal=()=>{if(LIVE)return;try{LS.setItem(KEY,JSON.stringify(D))}catch(e){}};
 async function upsert(kind,rec,quiet){const l=D[kind],i=l.findIndex(x=>x.id===rec.id);if(i>=0)l[i]=rec;else l.push(rec);saveLocal();if(!quiet)render();
  if(LIVE)try{await api({action:'upsert',sheet:SHEET[kind],record:rec})}catch(e){toast('Saved here, but the sheet said: '+e.message)}}
 async function remove(kind,id){const l=D[kind],i=l.findIndex(x=>x.id===id);if(i<0)return;const[g]=l.splice(i,1);saveLocal();render();toast('Deleted',()=>upsert(kind,g));
@@ -1090,9 +1093,9 @@ function renderCommit(){const opn=k=>D.items.filter(i=>i.kind===k&&isOpen(i)).le
 
 /* split bill */
 let SP=null;const AVC=['#cf8bd8','#3e6fe6','#3da66a','#eb6e37','#e3e24b','#141414'];
-function spInit(){if(SP)return;try{SP=JSON.parse(localStorage.getItem('pocketbook-split'))}catch(e){}
+function spInit(){if(SP)return;try{SP=JSON.parse(LS.getItem('pocketbook-split'))}catch(e){}
  SP=SP||{title:'Dinner at Sate Khas Senayan',mode:'items',people:[String(C.OWNER_NAME||'Me'),'Dimas','Sekar','Ayu'],payer:0,total:0,tax:10,svc:5,disc:0,items:[{n:'Sate ayam 2 porsi',p:110000,w:[0,1]},{n:'Sop buntut',p:95000,w:[2]},{n:'Nasi goreng kambing',p:68000,w:[3]},{n:'Es teh manis x4',p:48000,w:[0,1,2,3]}]}}
-const spSave=()=>{try{localStorage.setItem('pocketbook-split',JSON.stringify(SP))}catch(e){}};
+const spSave=()=>{try{LS.setItem('pocketbook-split',JSON.stringify(SP))}catch(e){}};
 function spCalc(){const n=SP.people.length,base=Array(n).fill(0);
  if(SP.mode==='even')base.fill(n?Number(SP.total)/n:0);else SP.items.forEach(it=>{const w=it.w.filter(x=>x<n);w.forEach(x=>base[x]+=Number(it.p)/w.length)});
  const sub=base.reduce((s,v)=>s+v,0),f=(1+SP.svc/100)*(1+SP.tax/100),tot=Math.max(0,sub*f-Number(SP.disc));
@@ -1117,7 +1120,7 @@ function spOut(){const r=spCalc(),P=SP.people,txt=spText(r);
  <div class="sbtns"><button class="addbtn" data-spa="copy">${ei('copy',17)} Copy text</button><a class="pill" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${ei('send',16)} WhatsApp</a>${navigator.share?`<button class="pill" data-spa="share">${ei('share',16)} Share…</button>`:''}<button class="pill" data-spa="debts">Track as “owed to me”</button></div>
  <p class="mut" style="font-size:12px;margin:0">For Instagram, LINE or Telegram: copy, then paste in the chat.</p>`}
 async function spAct(t){const a=t.dataset.spa,i=Number(t.dataset.i);
- if(a==='reset'){SP=null;localStorage.removeItem('pocketbook-split');return renderSplit()}
+ if(a==='reset'){SP=null;LS.removeItem('pocketbook-split');return renderSplit()}
  if(a==='rmp'){SP.people.splice(i,1);SP.items.forEach(it=>it.w=it.w.filter(x=>x!==i).map(x=>x>i?x-1:x));if(SP.payer>=SP.people.length)SP.payer=0}
  if(a==='mode')SP.mode=t.dataset.v;
  if(a==='rmi')SP.items.splice(i,1);
@@ -1475,7 +1478,7 @@ $('#ratesNet').addEventListener('click',async()=>{const want=CURRENCIES.filter(c
   if(n){D.settings.rates=R;D.settings.ratesAt=`${j.date||TODAY} (ECB via Frankfurter)`;saveSettings();render();return toast(`Updated ${n} rates`)}}catch(e){}
  toast('Could not reach the rates service here. Type the rates in by hand.')});
 $('#copyCsv').addEventListener('click',async()=>{const h=['date','type','category','description','account','to_account','status','note','currency','orig_amount','to_orig_amount','rate','amount'],csv=[h.join(',')].concat(D.transactions.map(t=>h.map(k=>`"${String(t[k]??'').replace(/"/g,'""')}"`).join(','))).join('\n');try{await navigator.clipboard.writeText(csv);toast(`Copied ${D.transactions.length} rows`)}catch(e){toast('Copy was blocked by the browser')}});
-$('#resetDemo').addEventListener('click',()=>{if(LIVE)return toast('Disconnect Google Sheets first to look at sample data');if(LOCALMODE&&!confirm('Replace what is on this device with sample data?'))return;try{localStorage.removeItem('pocketbook-local')}catch(e){}D=seed();localStorage.setItem(KEY,JSON.stringify(D));location.reload()});
+$('#resetDemo').addEventListener('click',()=>{if(LIVE)return toast('Disconnect Google Sheets first to look at sample data');if(LOCALMODE&&!confirm('Replace what is on this device with sample data?'))return;try{LS.removeItem('pocketbook-local')}catch(e){}D=seed();LS.setItem(KEY,JSON.stringify(D));location.reload()});
 
 /* ================= hide amounts ================= */
 const EYE_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -1486,7 +1489,7 @@ function paintTheme(){const p=pbTheme(),d=document.documentElement.dataset.theme
 function toggleTheme(to){let p='auto';try{p=localStorage.getItem('pocketbook-theme')||'auto'}catch(e){}const n=to||({light:'dark',dark:'auto',auto:'light'})[p];try{localStorage.setItem('pocketbook-theme',n)}catch(e){}paintTheme();if(!$('#v-settings').hidden)renderSettings();toast(n==='auto'?'Auto: light by day, dark from 18:00 WIB':n==='dark'?'Dark mode':'Light mode')}
 document.addEventListener('click',e=>{if(e.target.closest('#themeBtn'))toggleTheme();const t=e.target.closest('[data-theme-set]');if(t){toggleTheme(t.dataset.themeSet);if(form.kind==='menu')dlg.close()}});paintTheme();setInterval(paintTheme,60000);
 document.addEventListener('keydown',e=>{if((e.key==='d'||e.key==='D')&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!e.target.isContentEditable)toggleTheme()});
-function toggleHide(){HIDE=!HIDE;try{localStorage.setItem('pocketbook-hide',HIDE?'1':'0')}catch(e){}paintEye();render();if(!$('#v-dashboard').hidden)requestAnimationFrame(drawChart);toast(HIDE?'Amounts hidden':'Amounts shown')}
+function toggleHide(){HIDE=!HIDE;try{LS.setItem('pocketbook-hide',HIDE?'1':'0')}catch(e){}paintEye();render();if(!$('#v-dashboard').hidden)requestAnimationFrame(drawChart);toast(HIDE?'Amounts hidden':'Amounts shown')}
 $('#eye').addEventListener('click',toggleHide);
 document.addEventListener('keydown',e=>{if((e.key==='h'||e.key==='H')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!dlg.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))toggleHide()});
 paintEye();
@@ -1499,8 +1502,8 @@ const TPL={
  student:['Student',[['Allowance','income','Income'],['Part-time job','income','Income'],['Scholarship','income','Income'],['Boarding (kos)','expense','Needs'],['Food','expense','Needs'],['Transport','expense','Needs'],['Campus & books','expense','Needs'],['Internet & data','expense','Needs'],['Hangouts','expense','Wants'],['Shopping','expense','Wants'],['Games','expense','Wants'],['Savings','expense','Savings']]]};
 const PAL=['#3da66a','#3e6fe6','#cf8bd8','#eb6e37','#e3e24b','#8fb6ff','#f4a582','#9ad3ab','#77736b'];
 const tplCats=k=>TPL[k][1].map(([name,type,group],i)=>({id:'c'+uid(),name,type,group,color:PAL[i%PAL.length],note:'',order:i,budget:0}));
-const readOV=()=>{try{return JSON.parse(localStorage.getItem('pocketbook-config'))||{}}catch(e){return{}}};
-const writeOV=o=>{try{localStorage.setItem('pocketbook-config',JSON.stringify({...readOV(),...o}))}catch(e){}};
+const readOV=()=>{try{return JSON.parse(LS.getItem('pocketbook-config'))||{}}catch(e){return{}}};
+const writeOV=o=>{try{LS.setItem('pocketbook-config',JSON.stringify({...readOV(),...o}))}catch(e){}};
 async function testConn(url,key){try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key,action:'list'})}),j=await r.json();if(!j.ok)return[false,j.error||'The sheet refused the key'];return[true,`Connected. ${(j.transactions||[]).length} entries, ${(j.accounts||[]).length} accounts`]}catch(e){return[false,'Could not reach that URL. Check it ends with /exec and access is set to Anyone']}}
 const download=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'&&t[i+1]==='"'){f+='"';i++}else if(c==='"')q=false;else f+=c}else if(c==='"')q=true;else if(c===','||c===';'){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
@@ -1513,17 +1516,17 @@ function renderSettings(){renderRates();
  $('#pfPtkp').innerHTML=Object.keys(PTKP).map(k=>`<option${k===(D.settings.ptkp||'TK/0')?' selected':''}>${k}</option>`).join('');
  let p='auto';try{p=localStorage.getItem('pocketbook-theme')||'auto'}catch(e){}
  $('#setTheme').innerHTML=['light','dark','auto'].map(k=>`<button type="button" data-theme-set="${k}" aria-pressed="${k===p}" style="${k===p?'border-color:var(--ink);background:var(--zone)':''}">${ei(TMODE[k][0],17)} ${TMODE[k][1]}</button>`).join('');
- try{$('#pfHide').checked=localStorage.getItem('pocketbook-hide-start')==='1'}catch(e){}
+ try{$('#pfHide').checked=LS.getItem('pocketbook-hide-start')==='1'}catch(e){}
  $$('#v-settings [data-i]').forEach(x=>x.innerHTML=ei(x.dataset.i,20))}
 $('#pfSave').addEventListener('click',async()=>{const name=$('#pfName').value.trim()||'there';writeOV({OWNER_NAME:name,CURRENCY:$('#pfCur').value,LOCALE:$('#pfLoc').value});D.settings.ptkp=$('#pfPtkp').value;await saveSettings();toast('Saved. Reloading…');setTimeout(()=>location.reload(),700)});
-$('#pfHide').addEventListener('change',e=>{try{localStorage.setItem('pocketbook-hide-start',e.target.checked?'1':'0')}catch(x){}toast(e.target.checked?'Amounts will be hidden on open':'Amounts show on open')});
+$('#pfHide').addEventListener('change',e=>{try{LS.setItem('pocketbook-hide-start',e.target.checked?'1':'0')}catch(x){}toast(e.target.checked?'Amounts will be hidden on open':'Amounts show on open')});
 $('#cnTest').addEventListener('click',async()=>{const u=$('#cnUrl').value.trim(),k=$('#cnKey').value.trim();if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u))return $('#cnRes').innerHTML=`<span style="color:var(--neg)">That does not look like an Apps Script URL</span>`;$('#cnRes').textContent='Testing…';const[ok,msg]=await testConn(u,k);$('#cnRes').innerHTML=`<span style="color:${ok?'var(--pos)':'var(--neg)'}">${esc(msg)}</span>`});
 $('#cnSave').addEventListener('click',async()=>{const u=$('#cnUrl').value.trim(),k=$('#cnKey').value.trim();if(!u)return toast('Paste the web app URL first');$('#cnRes').textContent='Testing…';const[ok,msg]=await testConn(u,k);if(!ok)return $('#cnRes').innerHTML=`<span style="color:var(--neg)">${esc(msg)}</span>`;writeOV({API_URL:u,API_KEY:k});toast('Connected. Reloading…');setTimeout(()=>location.reload(),700)});
-$('#cnOff').addEventListener('click',()=>{if(!confirm('Disconnect from Google Sheets on this device? Your sheet is not touched.'))return;const o=readOV();delete o.API_URL;delete o.API_KEY;try{localStorage.setItem('pocketbook-config',JSON.stringify(o))}catch(e){}location.reload()});
+$('#cnOff').addEventListener('click',()=>{if(!confirm('Disconnect from Google Sheets on this device? Your sheet is not touched.'))return;const o=readOV();delete o.API_URL;delete o.API_KEY;try{LS.setItem('pocketbook-config',JSON.stringify(o))}catch(e){}location.reload()});
 $('#bkOut').addEventListener('click',()=>{download(`pocketbook-backup-${dstr(new Date())}.json`,JSON.stringify({app:'pocketbook',version:3,exported:new Date().toISOString(),data:D},null,1),'application/json');toast('Backup downloaded')});
 $('#bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text()),d=j.data||j;if(!d.transactions||!d.accounts)throw 0;if(!confirm(`Restore ${d.transactions.length} entries and ${d.accounts.length} accounts? This replaces what is on this device${LIVE?' (and is then written to your sheet)':''}.`))return;
  if(LIVE){toast('Writing to your sheet…');for(const[k,sh] of Object.entries(SHEET))for(const r of d[k]||[])await api({action:'upsert',sheet:sh,record:r}).catch(()=>{});await api({action:'settings',settings:d.settings||{}}).catch(()=>{});location.reload();return}
- D=d;try{localStorage.setItem('pocketbook-local','1')}catch(x){}saveLocal();toast('Backup restored');setTimeout(()=>location.reload(),600)}catch(x){toast('That file is not a Pocketbook backup')}});
+ D=d;try{LS.setItem('pocketbook-local','1')}catch(x){}saveLocal();toast('Backup restored');setTimeout(()=>location.reload(),600)}catch(x){toast('That file is not a Pocketbook backup')}});
 $('#csvIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const rows=parseCSV(await f.text());if(rows.length<2)return toast('No rows found');const h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.indexOf(k);if(ix('date')<0||ix('amount')<0)return toast('The CSV needs at least date and amount columns');
  const out=[];for(const r of rows.slice(1)){const g=k=>ix(k)<0?'':String(r[ix(k)]||'').trim(),amt=Math.abs(pnum(g('amount')));let date=g('date');const m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/.exec(date);if(m)date=`${m[3]}-${pad(+m[2])}-${pad(+m[1])}`;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!amt)continue;
   let type=g('type').toLowerCase();if(!['income','expense','transfer'].includes(type))type=pnum(g('amount'))<0?'expense':'expense';
@@ -1533,7 +1536,7 @@ $('#csvIn').addEventListener('change',async e=>{const f=e.target.files[0];e.targ
 $('#wizAgain').addEventListener('click',()=>openWiz(true));
 $('#wipe').addEventListener('click',()=>{if(LIVE)return toast('Connected to Google Sheets: delete rows in the sheet itself');if(!confirm('Delete everything on this device and start with an empty Pocketbook? Download a backup first if you want to keep it.'))return;
  D={transactions:[],categories:tplCats('employee'),accounts:[{id:'a'+uid(),name:'Cash',type:'Cash',issuer:'',network:'',last4:'',color:'#c9c4b6',limit:0,statement_day:0,due_day:0,opening:0,active:'Yes',order:0}],items:[],reminders:[],notes:[],settings:{tax:{},rates:D.settings.rates}};
- try{localStorage.setItem('pocketbook-local','1')}catch(e){}saveLocal();location.reload()});
+ try{LS.setItem('pocketbook-local','1')}catch(e){}saveLocal();location.reload()});
 
 /* setup wizard */
 let WZ=null;
@@ -1573,15 +1576,15 @@ async function finishWiz(){const w=WZ;writeOV({OWNER_NAME:w.name.trim()||'there'
  try{
  if(w.store==='sheets'){writeOV({API_URL:w.url.trim(),API_KEY:w.key.trim()});C.API_URL=w.url.trim();C.API_KEY=w.key.trim();toast('Setting up your sheet…');
   if(cats)for(const c of cats)await api({action:'upsert',sheet:'Categories',record:c}).catch(()=>{});if(acc)await api({action:'upsert',sheet:'Accounts',record:acc}).catch(()=>{})}
- else if(w.store==='device'){localStorage.setItem('pocketbook-local','1');D={transactions:[],categories:cats||seed().categories,accounts:acc?[acc]:[{id:'a'+uid(),name:'Cash',type:'Cash',issuer:'',network:'',last4:'',color:'#c9c4b6',limit:0,statement_day:0,due_day:0,opening:0,active:'Yes',order:0}],items:[],reminders:[],notes:[],settings:{tax:{},rates:D.settings.rates,ptkp:'TK/0'}};localStorage.setItem(KEY,JSON.stringify(D))}
- else{localStorage.removeItem('pocketbook-local');localStorage.removeItem(KEY)}
- localStorage.setItem('pocketbook-setup','done')}catch(e){}
+ else if(w.store==='device'){LS.setItem('pocketbook-local','1');D={transactions:[],categories:cats||seed().categories,accounts:acc?[acc]:[{id:'a'+uid(),name:'Cash',type:'Cash',issuer:'',network:'',last4:'',color:'#c9c4b6',limit:0,statement_day:0,due_day:0,opening:0,active:'Yes',order:0}],items:[],reminders:[],notes:[],settings:{tax:{},rates:D.settings.rates,ptkp:'TK/0'}};LS.setItem(KEY,JSON.stringify(D))}
+ else{LS.removeItem('pocketbook-local');LS.removeItem(KEY)}
+ LS.setItem('pocketbook-setup','done')}catch(e){}
  toast('All set');setTimeout(()=>location.reload(),500)}
 
 const hr=new Date().getHours();$('#greet').innerHTML=`${hr<11?ei('sun',14)+' Good morning':hr<15?ei('cloudsun',14)+' Good afternoon':hr<19?ei('sunset',14)+' Good evening':ei('moon',14)+' Good night'}, ${esc(C.OWNER_NAME)}`;
 if(LIVE){$('#mode').classList.add('live');$('#mode span').textContent='Google Sheets'}else if(LOCALMODE){$('#mode').classList.add('live');$('#mode span').textContent='This device'}
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{});
-load().then(()=>{render();route();notifyDue(false);try{if(C.SETUP_WIZARD&&localStorage.getItem('pocketbook-setup')!=='done')openWiz(false)}catch(e){}});
+load().then(()=>{render();route();notifyDue(false);try{if(C.SETUP_WIZARD&&LS.getItem('pocketbook-setup')!=='done')openWiz(false)}catch(e){}});
 }
 </script>
 </body>
