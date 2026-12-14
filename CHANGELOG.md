@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.7.0 · 14 Dec 2026
+- **Money health**: a financial check-up with a 0 to 100 score across saving, emergency fund, debt, protection and investing, explained in plain words.
+- **Goals**: targets with a date and the monthly amount needed, for an emergency fund, a house, school fees or a trip.
+- **Consult**: talk your numbers through with a person over WhatsApp, with clear packages.
+- **Ask AI**: a ready prompt with your totals (no account names) to open in Claude or ChatGPT.
+- A small mascot for empty states and sign-in, and a glassier tab bar on phones.
+- Cloud mode for Pocketbook Cloud: email sign-in, data in Cloudflare D1.
+
 ## v3.6.0 · 10 Dec 2026
 - **Setup wizard** for real users (set `SETUP_WIZARD: true` in `config.js`): name and money format, where data lives (Google Sheet, this device, or sample data), first account, and a category template for employees, freelancers or students.
 - **New Settings**: profile, appearance, a Connection card where the Apps Script URL and key are pasted and tested inside the app (no need to edit `config.js`), backup and restore, CSV import, start fresh.

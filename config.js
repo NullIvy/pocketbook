@@ -30,6 +30,8 @@ window.APP_CONFIG = {
   OWNER_NAME: 'Rifi',
   CURRENCY: 'IDR',
   LOCALE: 'en-US',
+  // Consult tab: your WhatsApp in international format, e.g. '6281234567890'
+  CONSULT: { NAME: 'Rifi', WHATSAPP: '', ROLE: 'Money companion · Pocketbook' },
   SETUP_WIZARD: false,
 
   // Demo only: sample data covers Jan 2024 to Dec 2025, viewed as of this date.

@@ -16,7 +16,8 @@ v3.2.0|Hide amounts|
 v3.3.0|New wallet and tax export|exportTax
 v3.4.0|Bills, split bill, investments and calendar reminders|renderSplit
 v3.5.0|Light, dark and auto mode|pocketbook-theme
-v3.6.0|Setup wizard, new Settings and line icons|"
+v3.6.0|Setup wizard, new Settings and line icons|
+v3.7.0|Money health, goals, consult and Ask AI|renderHealth"
 
 FIRST="$(git rev-list --max-parents=0 HEAD | tail -1)"
 PREV="$FIRST"
